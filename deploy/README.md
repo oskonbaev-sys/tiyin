@@ -43,3 +43,7 @@
 - Чеки/скриншоты: в распознавание передаются и категории доходов; доход получает категорию из INCOME_CATEGORIES.
 
 Откат: `cp -a /opt/tiyin/backup-inccat-20261126-194744/*.py tiyin/ && systemctl restart tiyin`
+
+## 2026-12-08 — валюта (сом / $) и при вводе расхода
+- `webapp/index.html`: переключатель «с | $» в окне ввода показывается и для расходов; `POST /api/tx` всегда получает `currency`. Сервер не менялся.
+- Копия: `webapp/index.html.bak-expcur-20261207-220302`. Откат: `cp -a webapp/index.html.bak-expcur-20261207-220302 webapp/index.html`
