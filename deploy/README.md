@@ -47,3 +47,12 @@
 ## 2026-12-08 — валюта (сом / $) и при вводе расхода
 - `webapp/index.html`: переключатель «с | $» в окне ввода показывается и для расходов; `POST /api/tx` всегда получает `currency`. Сервер не менялся.
 - Копия: `webapp/index.html.bak-expcur-20261207-220302`. Откат: `cp -a webapp/index.html.bak-expcur-20261207-220302 webapp/index.html`
+
+## 2026-12-08 — свои категории расходов и доходов с иконкой
+`2026-12-08-custom-categories-patch.py`, резервная копия: `/opt/tiyin/backup-ucats-20261208-121950` (service.py, server.py, views.py, bot.py, index.html).
+- Хранение: `users.settings["ucats"] = {"expense": [[имя, иконка]], "income": [...]}` (до 40 на тип, имя до 30 символов).
+- Сервер: `POST /api/categories {kind, name, icon}`, `DELETE /api/categories?kind=&name=`; `/api/state` отдаёт `custom_categories` и добавляет их в `categories`/`income_categories`; PATCH записи и лимиты принимают свои категории.
+- Бот: «✏️ Категория» показывает свои категории (CatCb.idx 2000+ расход, 3000+ доход); карточка — со своей иконкой.
+- Мини-приложение: «＋ Своя категория» в выборе категории (название + сетка иконок или свой эмодзи), блок «Мои категории» в Настройках с удалением. Удаление категории не трогает старые записи.
+
+Откат: `cp -a /opt/tiyin/backup-ucats-20261208-121950/*.py tiyin/ && cp -a /opt/tiyin/backup-ucats-20261208-121950/index.html webapp/ && systemctl restart tiyin`
