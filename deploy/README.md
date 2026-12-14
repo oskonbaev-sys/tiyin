@@ -56,3 +56,12 @@
 - Мини-приложение: «＋ Своя категория» в выборе категории (название + сетка иконок или свой эмодзи), блок «Мои категории» в Настройках с удалением. Удаление категории не трогает старые записи.
 
 Откат: `cp -a /opt/tiyin/backup-ucats-20261208-121950/*.py tiyin/ && cp -a /opt/tiyin/backup-ucats-20261208-121950/index.html webapp/ && systemctl restart tiyin`
+
+## 2026-12-14 — Tiyin на экране «Домой» iPhone (без App Store)
+`2026-12-14-iphone-home-screen-patch.py`, сам делает резервную копию в `/opt/tiyin/backup-pwa-<время>/` (server.py, bot.py, index.html).
+- `webapp/`: иконки из логотипа A (`apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png`) и `manifest.webmanifest`; server.py отдаёт их (`_PWA_FILES`).
+- `index.html`: теги для iPhone и экран входа: если страница открыта не в Telegram и токена нет, просит код из `/login` → `POST /api/app/login` → `localStorage.tiyin_app_token`. В Safari вне режима «Домой» показывает, как добавить иконку.
+- Бот: в ответ на `/login` добавлена подсказка для iPhone.
+- У приложения на экране «Домой» своё хранилище, отдельное от Safari, поэтому входить нужно уже из него.
+
+Откат: команда печатается в конце работы патча.
