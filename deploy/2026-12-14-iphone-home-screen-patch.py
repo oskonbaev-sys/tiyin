@@ -88,7 +88,7 @@ HEAD = r'''
       '#tiyin-login a.b{background:rgba(255,255,255,.12);color:#fff}' +
       '#tiyin-login button{background:#F2B632;color:#0F3D2E}#tiyin-login button:disabled{opacity:.6}' +
       '#tiyin-login input{width:100%;padding:14px;border-radius:14px;border:0;margin-top:16px;text-align:center;' +
-      'font:600 26px ui-monospace,Menlo,monospace;letter-spacing:8px}' +
+      'font:600 26px ui-monospace,Menlo,monospace;letter-spacing:8px;background:#fff !important;color:#0F3D2E !important;-webkit-text-fill-color:#0F3D2E;caret-color:#0F3D2E;opacity:1;position:static;min-height:0}' +
       '#tiyin-login .err{color:#ff8a80;min-height:22px;margin-top:8px;font-size:15px}</style>' +
       '<div class="w"><img src="/apple-touch-icon.png" alt=""><h1>Tiyin</h1>' +
       (ios && !home ? '<div class="tip"><b>Сделать иконку на экране:</b> внизу Safari нажмите «Поделиться» ' +
