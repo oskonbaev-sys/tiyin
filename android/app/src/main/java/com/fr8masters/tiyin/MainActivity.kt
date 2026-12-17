@@ -147,6 +147,11 @@ class MainActivity : AppCompatActivity() {
         webView.saveState(outState)
     }
 
+    override fun onResume() {
+        super.onResume()
+        Outbox.flush(this)   // досылаем пуши, которые не ушли без сети
+    }
+
     override fun onPause() {
         super.onPause()
         CookieManager.getInstance().flush()

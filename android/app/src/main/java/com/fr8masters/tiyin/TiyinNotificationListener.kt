@@ -13,7 +13,7 @@ class TiyinNotificationListener : NotificationListenerService() {
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         if (sbn.packageName == packageName || sbn.packageName in IGNORED) return
         if (!Store.enabled(this)) return
-        val key = Store.key(this) ?: return
+        if (Store.key(this) == null) return
         if (sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
 
         val ex = sbn.notification.extras
@@ -36,7 +36,7 @@ class TiyinNotificationListener : NotificationListenerService() {
             .put("source", "push")
             .put("app", sbn.packageName)
             .put("push", JSONObject().put("title", title).put("body", text))
-        Net.async { Net.post("/api/ingest", body, key) }
+        Outbox.send(this, body)
     }
 
     companion object {

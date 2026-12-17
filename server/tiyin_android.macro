@@ -49,7 +49,7 @@
    ],
    "m_soundOption": 0,
    "m_supressMultiples": true,
-   "m_textContent": "(?is).*\\d\\s?(kgs|сом|som|с)(\\s|[.,!)]|$).*",
+   "m_textContent": "(?is).*(\\d\\s?(kgs|сом|som|с|usd)(\\s|[.,!)]|$)|\\$\\s?\\d).*",
    "m_SIGUID": -2612973382715479671,
    "m_classType": "NotificationTrigger",
    "m_constraintList": [],
